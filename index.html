@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesture Recognizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Gesture Recognizer</h1>
+    <p>Webカメラで手のジェスチャーをリアルタイム認識</p>
+  </header>
+
+  <main>
+    <div class="video-container">
+      <video id="webcam" autoplay playsinline></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <div class="gesture-display">
+      <div class="gesture-emoji" id="gesture-emoji">🤚</div>
+      <div class="gesture-info">
+        <div class="gesture-name" id="gesture-name">---</div>
+        <div class="gesture-confidence" id="confidence-text">信頼度: 0%</div>
+        <div class="confidence-bar">
+          <div class="confidence-fill" id="confidence-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="start-btn">カメラ開始</button>
+      <button id="stop-btn" disabled>停止</button>
+    </div>
+
+    <div class="status">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">待機中</span>
+    </div>
+
+    <div class="gesture-legend">
+      <div class="legend-item"><span class="legend-emoji">✊</span> Fist（グー）</div>
+      <div class="legend-item"><span class="legend-emoji">✋</span> Open Hand（パー）</div>
+      <div class="legend-item"><span class="legend-emoji">✌️</span> Peace（ピース）</div>
+      <div class="legend-item"><span class="legend-emoji">👍</span> Thumbs Up</div>
+      <div class="legend-item"><span class="legend-emoji">👎</span> Thumbs Down</div>
+      <div class="legend-item"><span class="legend-emoji">☝️</span> Pointing Up</div>
+      <div class="legend-item"><span class="legend-emoji">🤟</span> Rock</div>
+    </div>
+  </main>
+
+  <!-- MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <!-- App -->
+  <script src="js/gesture-classifier.js"></script>
+  <script src="js/hand-renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

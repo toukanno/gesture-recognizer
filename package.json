@@ -1,0 +1,12 @@
+{
+  "name": "gesture-recognizer",
+  "version": "1.0.0",
+  "description": "Webカメラを使ったリアルタイム手のジェスチャー認識アプリケーション",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node tests/gesture.test.js"
+  },
+  "keywords": ["gesture", "recognition", "mediapipe", "hand-tracking", "webcam"],
+  "license": "MIT"
+}
