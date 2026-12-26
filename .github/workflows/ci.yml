@@ -2,9 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/complete-project-MyGL4']
   pull_request:
-    branches: [main]
+    branches: [main, 'claude/complete-project-MyGL4']
+
+# Only superseded PR runs are cancelled. Main, tags, manual jobs remain independent.
+concurrency:
+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
